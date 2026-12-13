@@ -122,7 +122,7 @@ export function Hero() {
 
         <div className="hero__hang" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <span className="hero__lamp" aria-hidden />
-          <button className="hero__frame" onClick={() => openWork(s.slug)} data-cursor="View" aria-label={`View ${s.title}`}>
+          <button className="hero__frame" onClick={() => openWork(s.slug)} aria-label={`View ${s.title}`}>
             <span className="hero__canvas">
               <Image key={s.slug} src={s.src} alt={s.alt} fill sizes="(max-width: 900px) 90vw, 40vw" priority className="hero__img" />
               <span key={turn} className={`veil veil--${veils[turn % veils.length]}${turn === 0 ? " veil--first" : ""}`} aria-hidden>
@@ -140,7 +140,7 @@ export function Hero() {
                 {s.status ? ` · ${s.status}` : ""}
               </span>
             </div>
-            <button className="hero__next" onClick={() => go((i + 1) % slides.length)} data-cursor="Unveil">
+            <button className="hero__next" onClick={() => go((i + 1) % slides.length)}>
               <span className="hero__next-ring" key={`${i}-${paused}`} style={paused ? { animation: "none" } : { animationDuration: `${HOLD}ms` }} />
               <span className="sr-only">Unveil the next work</span>
               <svg viewBox="0 0 24 24" aria-hidden>

@@ -120,7 +120,7 @@ export function Gallery() {
                   const n = k++;
                   return (
                     <figure key={w.slug} className={`hung ${heights[n % heights.length]} ${drops[n % drops.length]}`}>
-                      <button className="hung__frame" onClick={() => openWork(w.slug, order)} data-cursor="View" aria-label={`View ${w.title}`}>
+                      <button className="hung__frame" onClick={() => openWork(w.slug, order)} aria-label={`View ${w.title}`}>
                         <span className="hung__glow" aria-hidden />
                         <Image src={w.src} alt={w.alt} width={w.w} height={w.h} sizes="(max-width: 900px) 70vw, 34vw" />
                       </button>

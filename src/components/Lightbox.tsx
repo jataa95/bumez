@@ -70,7 +70,6 @@ export function Lightbox() {
           <div
             ref={stage}
             className={`lightbox__stage${zoom ? " is-zoomed" : ""}`}
-            data-cursor={zoom ? "Out" : "Zoom"}
             onPointerMove={zoom ? pan : undefined}
             onClick={(e) => {
               pan(e);

@@ -68,7 +68,6 @@ export function Catalogue() {
                 onMouseEnter={() => setHover(w.slug)}
                 onFocus={() => setHover(w.slug)}
                 onClick={() => openWork(w.slug, list.map((x) => x.slug))}
-                data-cursor="Open"
               >
                 <span className="cat-row__n">{String(n + 1).padStart(2, "0")}</span>
                 <span className="cat-row__thumb" aria-hidden>

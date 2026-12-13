@@ -93,7 +93,6 @@ export function Unveiling() {
               }}
               onEnded={() => pick((i + 1) % works.length)}
               onClick={toggle}
-              data-cursor={playing ? "Pause" : "Play"}
               aria-label={`Video: ${w.title} being unveiled by the artist.`}
             />
             <span className="reel-frame__bar" aria-hidden>
@@ -129,7 +128,7 @@ export function Unveiling() {
               <p className="unveiling__n">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="unveiling__title">{w.title}</h3>
               <blockquote className="unveiling__words">“{w.words}”</blockquote>
-              <button className="link-arrow" onClick={() => openWork(w.slug)} data-cursor="View">
+              <button className="link-arrow" onClick={() => openWork(w.slug)}>
                 See the finished painting <span aria-hidden>→</span>
               </button>
             </div>

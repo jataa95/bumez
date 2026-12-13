@@ -113,22 +113,6 @@ ul, ol { padding: 0; list-style: none; }
 
 
 /* ==========================================================================
-   Cursor
-   ========================================================================== */
-html.has-cursor, html.has-cursor * { cursor: none !important; }
-html.has-cursor input:not([type="range"]), html.has-cursor textarea { cursor: text !important; }
-.cursor { position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
-.cursor.is-visible { opacity: 1; }
-.cursor::before { content: ""; position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); transition: width 0.4s var(--ease), height 0.4s var(--ease), background 0.3s, border-color 0.3s; border: 1px solid transparent; }
-.cursor.is-link::before { width: 46px; height: 46px; background: rgba(184, 22, 47, 0.12); border-color: var(--accent); }
-.cursor.is-label::before { width: 92px; height: 92px; background: var(--accent); }
-.cursor.is-down::before { width: 8px; height: 8px; }
-.cursor.is-label.is-down::before { width: 80px; height: 80px; }
-.cursor.is-text { opacity: 0; }
-.cursor__label { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(0.6); opacity: 0; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; transition: opacity 0.25s, transform 0.4s var(--ease); white-space: nowrap; }
-.cursor.is-label .cursor__label { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-
-/* ==========================================================================
    Header
    ========================================================================== */
 .header { position: fixed; inset: 0 0 auto; z-index: 60; isolation: isolate; color: var(--ink); transition: color 0.4s; }
@@ -588,3 +572,9 @@ details[open] .faq__icon::after { transform: rotate(0); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
   .veil { display: none; }
 }
+
+/* native cursors that say what a click does */
+.lightbox__stage { cursor: zoom-in; }
+.lightbox__stage.is-zoomed { cursor: zoom-out; }
+.loupe { cursor: crosshair; }
+.process__frame, .reel-frame video { cursor: pointer; }

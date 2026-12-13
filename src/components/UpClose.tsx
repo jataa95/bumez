@@ -53,7 +53,6 @@ export function UpClose() {
           <div
             ref={box}
             className="loupe"
-            data-cursor=""
             onPointerMove={move}
             onPointerDown={move}
             onPointerLeave={(e) => e.pointerType === "mouse" && setLens(null)}

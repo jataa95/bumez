@@ -12,7 +12,6 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Lightbox } from "@/components/Lightbox";
-import { Cursor } from "@/components/Cursor";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
 export default function Home() {
@@ -35,7 +34,6 @@ export default function Home() {
       <Footer />
       <Lightbox />
       <Reveal />
-      <Cursor />
     </>
   );
 }
