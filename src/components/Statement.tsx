@@ -6,15 +6,15 @@ import { Fragment, useEffect, useRef } from "react";
 type Part = string | { img: string; alt: string; pos?: string };
 
 const parts: Part[] = [
-  "Bumez paints",
-  { img: "/works/psalm-23.webp", alt: "", pos: "50% 25%" },
-  "a little prayer, a candle",
-  { img: "/works/farewell.webp", alt: "", pos: "45% 50%" },
-  "for someone missed, a mother",
-  { img: "/works/the-best-part-of-life.webp", alt: "", pos: "50% 40%" },
-  "holding on, and the loneliness",
-  { img: "/works/alone-in-my-head.webp", alt: "", pos: "60% 20%" },
-  "of a full room. Every canvas is a 1 of 1.",
+  "The moments that remain with us:",
+  { img: "/works/thumbs/keep-hope-alive.webp", alt: "", pos: "50% 30%" },
+  "faith, uncertainty,",
+  { img: "/works/thumbs/her-majesty.webp", alt: "", pos: "50% 40%" },
+  "love, change",
+  { img: "/works/thumbs/ready-or-not.webp", alt: "", pos: "40% 40%" },
+  "and becoming, held in",
+  { img: "/works/thumbs/shine-shine-bobo.webp", alt: "", pos: "50% 45%" },
+  "symbol and texture.",
 ];
 
 /** Big editorial sentence with painted "swatches" set inline; words light up as you scroll through it. */
@@ -75,7 +75,7 @@ export function Statement() {
           )}
         </p>
         <div className="statement__foot">
-          <p className="hand">— most times I just let the art speak</p>
+          <p className="hand">— Eze Ebube, artist statement</p>
           <a href="#artist" className="link-arrow">
             Meet the artist <span aria-hidden>→</span>
           </a>

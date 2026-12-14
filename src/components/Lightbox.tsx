@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { works } from "@/content/site";
+import { rooms, site, works } from "@/content/site";
 import { enquireAbout, OPEN_WORK_EVENT, unveil } from "./enquire";
 
 const all = works.map((w) => w.slug);
@@ -88,22 +88,19 @@ export function Lightbox() {
           </div>
           <aside className="lightbox__panel">
             <p className="eyebrow">
-              {String((i ?? 0) + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")} · 1 of 1
+              {String((i ?? 0) + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")} · {rooms.find((r) => r.room === w.room)?.title}
             </p>
             <h3>{w.title}</h3>
             <p className="lightbox__meta">
-              {w.medium}
-              {w.size ? ` · ${w.size}` : ""}
-              {w.status ? ` · ${w.status}` : ""}
+              No. {String(w.no).padStart(2, "0")} · {site.collection} · {site.year}
             </p>
-            <blockquote className="lightbox__note">
-              “{w.words}”
-              <cite>Bumez, on unveiling it</cite>
-            </blockquote>
+            <p className="lightbox__note">{w.text}</p>
             <p className="lightbox__hint">Click the painting to look closer.</p>
-            <a className="lightbox__reel" href="#unveiling" onClick={() => { unveil(w.slug); close(); }}>
-              ▶ Watch it unveiled
-            </a>
+            {w.reel && (
+              <a className="lightbox__reel" href="#unveiling" onClick={() => { unveil(w.slug); close(); }}>
+                ▶ Watch it unveiled
+              </a>
+            )}
             <a
               className="btn btn--ink btn--sm"
               href="#contact"

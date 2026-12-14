@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { works } from "@/content/site";
+import { works as all } from "@/content/site";
+
+const works = all.filter((w) => w.reel);
 import { openWork, UNVEIL_EVENT } from "./enquire";
 
 /**
@@ -127,7 +129,7 @@ export function Unveiling() {
             <div className="unveiling__now" key={w.slug}>
               <p className="unveiling__n">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="unveiling__title">{w.title}</h3>
-              <blockquote className="unveiling__words">“{w.words}”</blockquote>
+              <p className="unveiling__words">{w.text}</p>
               <button className="link-arrow" onClick={() => openWork(w.slug)}>
                 See the finished painting <span aria-hidden>→</span>
               </button>
@@ -138,7 +140,7 @@ export function Unveiling() {
                 <li key={x.slug}>
                   <button className={n === i ? "is-active" : ""} onClick={() => pick(n)} aria-current={n === i}>
                     <span className="unveiling__thumb">
-                      <Image src={x.src} alt="" fill sizes="56px" />
+                      <Image src={x.thumb} alt="" fill sizes="56px" />
                     </span>
                     <span className="unveiling__item-n">{String(n + 1).padStart(2, "0")}</span>
                     <span className="unveiling__item-title">{x.title}</span>

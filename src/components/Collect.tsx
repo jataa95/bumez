@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { collectSteps, works } from "@/content/site";
+import { collectSteps, site, workBy } from "@/content/site";
 import { OpenWorkButton } from "./OpenWorkButton";
 
 const tilt = [-2.2, 1.6, -1.2, 2.4];
-const available = works.filter((w) => w.status === "Available").slice(0, 4);
+const picks = ["her-prime", "the-boys", "divine", "onye-owa"].map(workBy);
 
 export function Collect() {
   return (
@@ -13,24 +13,24 @@ export function Collect() {
           <div>
             <p className="eyebrow">Collect</p>
             <h2 className="display">
-              One canvas, <em>one collector</em>
+              Bring a work <em>into your life</em>
             </h2>
           </div>
           <p className="muted">
-            There are no prints and no editions. When a painting goes home with someone, it is the only one there is. These are available right now.
+            Every work in {site.collection} can be enquired about directly. Message the artist with the title you love for pricing and availability.
           </p>
         </div>
 
         <ul className="pins">
-          {available.map((w, i) => (
+          {picks.map((w, i) => (
             <li key={w.slug} className="pin" data-reveal style={{ ["--tilt" as string]: `${tilt[i]}deg`, transitionDelay: `${i * 80}ms` }}>
               <span className="pin__tape" aria-hidden />
               <OpenWorkButton slug={w.slug} className="pin__img" label={`View ${w.title}`}>
-                <Image src={w.src} alt="" fill sizes="(max-width: 700px) 80vw, (max-width: 1100px) 44vw, 22vw" />
+                <Image src={w.thumb} alt="" fill sizes="(max-width: 700px) 80vw, (max-width: 1100px) 44vw, 22vw" />
               </OpenWorkButton>
               <h3>{w.title}</h3>
               <p className="small">
-                <span className="pulse" aria-hidden /> Available · 1 of 1
+                No. {String(w.no).padStart(2, "0")} · {site.collection}
               </p>
             </li>
           ))}

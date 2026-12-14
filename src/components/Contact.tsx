@@ -61,7 +61,7 @@ export function Contact() {
         <div className="contact__intro" data-reveal>
           <p className="eyebrow eyebrow--light">Message</p>
           <h2 className="display">
-            Bring a 1 of 1 <em>home</em>
+            Bring a work <em>home</em>
           </h2>
           <p>
             DM for pricing and availability. Fill in the form and your message opens in {via}, ready to send straight to the artist.

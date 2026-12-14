@@ -2,14 +2,15 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { practice } from "@/content/site";
 
 const SRC = "/works/psalm-23.webp";
 const ZOOM = 2.2;
 
 const details = [
-  { src: "/media/detail-halo.webp", title: "The halo", from: "Psalm 23", text: "Gold laid on in rings, like rays you could run a finger around." },
-  { src: "/media/detail-petals.webp", title: "The petals", from: "In Her Prime", text: "A gown pulled up off the canvas in ruffles of cream and red." },
-  { src: "/media/detail-gown.webp", title: "The beads", from: "The Best Part of Life", text: "Silk-blue folds edged with single raised dots of paint." },
+  { src: "/media/detail-halo.webp", title: "Gold circles", from: "Psalm 23", text: "A radiant gold halo, worked ring on ring." },
+  { src: "/media/detail-wings.webp", title: "Great wings", from: "Ready or Not", text: "Black-and-white wings over a gold ground." },
+  { src: "/media/detail-petals.webp", title: "Petals", from: "Her Prime", text: "The protective petals of a vast glowing flower." },
 ];
 
 /** A loupe over a painting, plus three close crops of the surface. */
@@ -28,11 +29,10 @@ export function UpClose() {
         <div className="upclose__copy" data-reveal>
           <p className="eyebrow">Up close</p>
           <h2 id="upclose-title" className="display">
-            The paint <em>stands up</em>
+            Texture, memory <em>and meaning</em>
           </h2>
           <p className="muted">
-            On a phone screen these look like pictures. In the room they are sculpted: paint pushed into ridges, rings and petals that catch the
-            light and throw their own small shadows. Move the loupe over the canvas.
+            {practice.text}
           </p>
 
           <ul className="details">
@@ -58,7 +58,7 @@ export function UpClose() {
             onPointerLeave={(e) => e.pointerType === "mouse" && setLens(null)}
             style={{ touchAction: "none" }}
           >
-            <Image src={SRC} alt="Psalm 23: a man in a cream robe kneels in prayer beneath a golden halo." fill sizes="(max-width: 900px) 92vw, 40vw" draggable={false} />
+            <Image src={SRC} alt="Psalm 23 by Bumez: a figure in prayer beneath a radiant gold halo, a dove on the shoulder." fill sizes="(max-width: 900px) 92vw, 40vw" draggable={false} />
             {lens && (
               <span
                 className="loupe__lens"
@@ -74,7 +74,7 @@ export function UpClose() {
             )}
             {!lens && <span className="loupe__hint hand">hover or touch to look closer</span>}
           </div>
-          <p className="hand upclose__cap">Psalm 23, the halo up close</p>
+          <p className="hand upclose__cap">Psalm 23 — move the loupe over it</p>
         </div>
       </div>
     </section>

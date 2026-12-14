@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { heroSlides, works } from "@/content/site";
+import { heroSlides, site, workBy } from "@/content/site";
 import { openWork } from "./enquire";
 
-const slides = heroSlides.map((slug) => works.find((w) => w.slug === slug)!);
+const slides = heroSlides.map(workBy);
 const HOLD = 7000;
 /** time the veil takes to fall over the old painting, before the next one is swapped in beneath it */
 const COVER = 1000;
@@ -90,7 +90,7 @@ export function Hero() {
       <div className="wrap hero__grid">
         <div className="hero__copy">
           <p className="hero__kicker">
-            <span className="pulse" aria-hidden /> Artist · 1 of 1 originals for collectors
+            <span className="pulse" aria-hidden /> Eze Ebube · Artist · Nsukka, Nigeria
           </p>
           <h1 className="hero__title" aria-label="Bumez">
             <span className="hero__line" aria-hidden>
@@ -108,7 +108,7 @@ export function Hero() {
             Welcome to Heaven
           </p>
           <p className="hero__lede">
-            I create beautiful things. Paintings of prayer, grief, love and solitude, built up in thick, sculpted paint and unveiled one at a time.
+            An artistic practice shaped by human experience. {site.collection} brings together forty works on faith, love, resilience and becoming.
           </p>
           <div className="hero__actions">
             <a href="#gallery" className="btn btn--light">
@@ -133,11 +133,10 @@ export function Hero() {
 
           <div className="hero__plaque">
             <div>
-              <span className="hero__plaque-n">No. {String(shown + 1).padStart(2, "0")} · 1 of 1</span>
+              <span className="hero__plaque-n">No. {String(s.no).padStart(2, "0")} · {site.collection}</span>
               <span className="hero__plaque-title">{s.title}</span>
               <span className="hero__plaque-meta">
-                {s.medium}
-                {s.status ? ` · ${s.status}` : ""}
+                Eze Ebube / Bumez · {site.year}
               </span>
             </div>
             <button className="hero__next" onClick={() => go((i + 1) % slides.length)}>
@@ -157,10 +156,10 @@ export function Hero() {
           </p>
 
           <figure className="hero__mini hero__mini--a" aria-hidden>
-            <Image src="/works/hope.webp" alt="" width={496} height={646} sizes="140px" />
+            <Image src={workBy("shine-shine-bobo").thumb} alt="" width={447} height={640} sizes="140px" />
           </figure>
           <figure className="hero__mini hero__mini--b" aria-hidden>
-            <Image src="/works/alone-in-my-head.webp" alt="" width={517} height={736} sizes="160px" />
+            <Image src={workBy("her-majesty").thumb} alt="" width={515} height={640} sizes="160px" />
           </figure>
         </div>
       </div>

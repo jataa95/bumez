@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { rooms, works } from "@/content/site";
+import { rooms, site, works } from "@/content/site";
 import { openWork } from "./enquire";
 
-const order = rooms.flatMap((r) => works.filter((w) => w.room === r.room).map((w) => w.slug));
+const hung = works.filter((w) => w.featured);
+const order = rooms.flatMap((r) => hung.filter((w) => w.room === r.room).map((w) => w.slug));
 // alternate hang heights so the wall feels hung by hand rather than gridded
 const heights = ["h-l", "h-m", "h-s", "h-l", "h-m", "h-l"];
 const drops = ["d-0", "d-2", "d-1", "d-0", "d-3", "d-1"];
@@ -111,10 +112,10 @@ export function Gallery() {
                 <h2 className="room-card__title">{r.title}</h2>
                 <p className="room-card__text">{r.text}</p>
                 <span className="room-card__count">
-                  {works.filter((w) => w.room === r.room).length} works
+                  {hung.filter((w) => w.room === r.room).length} of {works.filter((w) => w.room === r.room).length} works on the wall
                 </span>
               </div>
-              {works
+              {hung
                 .filter((w) => w.room === r.room)
                 .map((w) => {
                   const n = k++;
@@ -125,13 +126,11 @@ export function Gallery() {
                         <Image src={w.src} alt={w.alt} width={w.w} height={w.h} sizes="(max-width: 900px) 70vw, 34vw" />
                       </button>
                       <figcaption className="wall-label">
-                        <span className="wall-label__n">{String(n + 1).padStart(2, "0")}</span>
+                        <span className="wall-label__n">No. {String(w.no).padStart(2, "0")}</span>
                         <span className="wall-label__title">{w.title}</span>
                         <span className="wall-label__meta">
-                          {w.medium}
-                          {w.status ? ` · ${w.status}` : ""}
+                          {site.collection} · {site.year}
                         </span>
-                        {w.hand && <span className="wall-label__hand hand">{w.hand}</span>}
                       </figcaption>
                     </figure>
                   );
@@ -140,10 +139,10 @@ export function Gallery() {
           ))}
           <div className="room-card room-card--end">
             <p className="room-card__title">
-              Found the one <em>that speaks?</em>
+              {works.length} works <em>in the collection</em>
             </p>
-            <a href="#contact" className="btn btn--ink">
-              Enquire <span aria-hidden>→</span>
+            <a href="#works" className="btn btn--ink">
+              See them all <span aria-hidden>→</span>
             </a>
           </div>
         </div>

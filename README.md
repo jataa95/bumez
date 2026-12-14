@@ -11,22 +11,26 @@ npm run dev
 
 ## Content
 
-All copy and artwork data is in `src/content/site.ts`. Items marked `CONFIRM` there are guesses to check with the artist:
+All copy and artwork data is in `src/content/site.ts`. Its source is the PDF portfolio
+"Eze Ebube / BUMEZ — Artist Portfolio, Collection 01 • 2026": the 40 works with their titles
+and descriptions, the biography, the artist statement and the practice note are taken from it
+word for word. The grouping of works into three rooms (Faith, Connection, Presence) and the
+15 works hung on the gallery wall are editorial choices made for the site.
 
-- the medium (listed as "Impasto on canvas") and sizes
-- whether **Farewell** is for sale
-- the full Apple Music link for the *Keep Hope Alive* EP (the link in the Instagram bio was cut off in the screenshot)
-- viewing, payment and delivery details in the collecting steps, and whether commissions are taken
-- an email or WhatsApp number, if enquiries should go there instead of Instagram DMs
+Items marked `CONFIRM` are guesses to check with the artist:
+
+- an email or WhatsApp number (the portfolio says "To be added"); enquiries go to Instagram DMs until then
+- whether works are for sale, and viewing, payment and delivery details
+- the full Apple Music link for the *Keep Hope Alive* EP
 - the final domain (`NEXT_PUBLIC_SITE_URL`)
 
 ## Media
 
-Everything in `public/` comes from the "Bumez" Drive folder:
-
-- `public/reels/*.mp4` — the eight reveal reels, re-encoded to 540×960 (about 1 MB each). Posters (`*.jpg`) are the first frame, still under the cloth.
-- `public/works/*.webp` — each painting, cropped from the last frame of its reel. They are video stills, so swap in proper photographs of the canvases when you have them (keep the file names and update `w`/`h` in `site.ts`).
-- `public/media/` — the artist photo and three close-up crops of the paint surface.
+- `public/works/*.webp` — the 40 paintings from the PDF, trimmed of page borders, 1600px on the long side.
+- `public/works/thumbs/*.webp` — 640px versions for lists, swatches and small frames.
+- `public/media/detail-*.webp` — close-up crops of Psalm 23, Ready or Not and Her Prime.
+- `public/reels/*.mp4` — six reveal reels from Instagram, matched to their works in the collection
+  (Psalm 23, Her Prime, Still Alive, My Angel, Hope, Brother's Love). Posters are the first frame.
 
 ## Images
 

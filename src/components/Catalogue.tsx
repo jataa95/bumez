@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { rooms, works, type Room } from "@/content/site";
+import { rooms, site, works, type Room } from "@/content/site";
 import { openWork } from "./enquire";
 
 const filters: ("All" | Room)[] = ["All", ...rooms.map((r) => r.room)];
@@ -47,7 +47,7 @@ export function Catalogue() {
           <div>
             <p className="eyebrow">Catalogue</p>
             <h2 className="display">
-              Every canvas, <em>in one list</em>
+              {site.collection}, <em>all {works.length} works</em>
             </h2>
           </div>
           <div className="filters" role="toolbar" aria-label="Filter works">
@@ -69,14 +69,14 @@ export function Catalogue() {
                 onFocus={() => setHover(w.slug)}
                 onClick={() => openWork(w.slug, list.map((x) => x.slug))}
               >
-                <span className="cat-row__n">{String(n + 1).padStart(2, "0")}</span>
+                <span className="cat-row__n">{String(w.no).padStart(2, "0")}</span>
                 <span className="cat-row__thumb" aria-hidden>
-                  <Image src={w.src} alt="" fill sizes="64px" />
+                  <Image src={w.thumb} alt="" fill sizes="64px" />
                 </span>
                 <span className="cat-row__title">{w.title}</span>
-                <span className="cat-row__medium">{w.medium}</span>
-                <span className="cat-row__size">{roomTitle(w.room)}</span>
-                <span className={`cat-row__cat${w.status === "Available" ? " is-available" : ""}`}>{w.status ?? "Enquire"}</span>
+                <span className="cat-row__medium">{roomTitle(w.room)}</span>
+                <span className="cat-row__size">{site.collection}</span>
+                <span className="cat-row__cat">View →</span>
               </button>
             </li>
           ))}
@@ -86,7 +86,7 @@ export function Catalogue() {
       <div ref={preview} className={`cat-preview${hover ? " is-on" : ""}`} aria-hidden>
         {armed &&
           works.map((w) => (
-            <Image key={w.slug} src={w.src} alt="" width={w.w} height={w.h} sizes="300px" loading="eager" className={hover === w.slug ? "is-active" : ""} />
+            <Image key={w.slug} src={w.thumb} alt="" width={w.w} height={w.h} sizes="300px" loading="eager" className={hover === w.slug ? "is-active" : ""} />
           ))}
       </div>
     </section>

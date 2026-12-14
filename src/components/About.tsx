@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { site, works } from "@/content/site";
+import { about, site, workBy, works } from "@/content/site";
+
+const art = workBy("keep-hope-alive");
 
 export function About() {
   return (
@@ -7,14 +9,10 @@ export function About() {
       <div className="wrap about__grid">
         <div className="about__art" data-reveal>
           <figure className="about__photo">
-            <Image src="/reels/the-best-part-of-life.jpg" alt="The Best Part of Life under its white cloth, moments before the unveiling, in the studio." width={540} height={960} sizes="(max-width: 900px) 70vw, 30vw" />
-          </figure>
-          <figure className="about__polaroid">
-            <Image src="/media/artist.webp" alt="Bumez in a white cap and a red striped shirt, beside a covered canvas." width={330} height={420} sizes="160px" />
-            <figcaption className="hand">the artist, before a reveal</figcaption>
+            <Image src={art.src} alt={art.alt} width={art.w} height={art.h} sizes="(max-width: 900px) 80vw, 34vw" />
           </figure>
           <p className="about__hand hand" aria-hidden>
-            under the cloth
+            {art.title}, {site.year}
             <svg viewBox="0 0 80 40">
               <path d="M4 6 C 20 30, 45 34, 72 20 M72 20 l -12 -2 M72 20 l -5 11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
@@ -24,28 +22,30 @@ export function About() {
         <div className="about__copy" data-reveal>
           <p className="eyebrow">The artist</p>
           <h2 className="display">
-            I create <em>beautiful things</em>
+            Eze Ebube, <em>known as Bumez</em>
           </h2>
-          <p className="about__lead">
-            Bumez is a painter and musician whose canvases carry the things words cannot: a prayer, a farewell, a feeling that comes from deep inside
-            the soul.
-          </p>
-          <p>
-            The figures are built in thick, sculpted paint, robes and gowns raised off the canvas like cloth, against grounds of cobalt, amber and
-            night. A white dove and a red rose turn up again and again. Every painting is a 1 of 1, and every one is revealed the same way: under a
-            cloth, pulled away on camera.
-          </p>
-          <p>
-            Away from the easel, Bumez makes music. The {site.music.kind} <em>{site.music.title}</em> carries the same words as the caption behind <em>Hope</em>.
-          </p>
+          <p className="about__lead">{about.heading}</p>
+          {about.bio.map((p) => (
+            <p key={p.slice(0, 20)}>{p}</p>
+          ))}
           <dl className="facts">
             <div>
-              <dt>Works here</dt>
-              <dd>{works.length} originals, each 1 of 1</dd>
+              <dt>Born</dt>
+              <dd>{site.born}</dd>
             </div>
             <div>
-              <dt>Signs</dt>
-              <dd>A dove and a rose</dd>
+              <dt>Artist name</dt>
+              <dd>BUMEZ</dd>
+            </div>
+            <div>
+              <dt>Collection</dt>
+              <dd>
+                {site.collection} · {site.year} · {works.length} works
+              </dd>
+            </div>
+            <div>
+              <dt>Themes</dt>
+              <dd>{about.themes.join(", ")}</dd>
             </div>
             <div>
               <dt>Follow</dt>
@@ -65,6 +65,19 @@ export function About() {
             </div>
           </dl>
         </div>
+      </div>
+
+      <div className="wrap">
+        <figure className="artist-statement" data-reveal>
+          <p className="eyebrow">Artist statement</p>
+          <p className="artist-statement__head">{about.statementHeading}</p>
+          <blockquote>
+            {about.statement.map((p) => (
+              <p key={p.slice(0, 20)}>{p}</p>
+            ))}
+          </blockquote>
+          <figcaption className="hand">— Eze Ebube</figcaption>
+        </figure>
       </div>
     </section>
   );
