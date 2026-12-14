@@ -1,19 +1,22 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-
-const links = [
-  { href: "#gallery", label: "Gallery" },
-  { href: "#unveiling", label: "Unveilings" },
-  { href: "#works", label: "Catalogue" },
-  { href: "#artist", label: "Artist" },
-  { href: "#collect", label: "Collect" },
-];
+import { nav } from "@/content/site";
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [dark, setDark] = useState(true);
   const [open, setOpen] = useState(false);
+
+  // close the menu whenever the page changes
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -28,7 +31,7 @@ export function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
@@ -38,23 +41,25 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <header className={`header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}${dark && !open ? " on-dark" : ""}`}>
       <div className="wrap header__inner">
-        <a href="#top" className="brand" onClick={() => setOpen(false)} aria-label="Bumez, back to top">
+        <Link href="/" className="brand" aria-label="Bumez, home">
           <span className="brand__name">Bumez</span>
           <span className="brand__dot" aria-hidden />
-        </a>
+        </Link>
         <nav className="nav" aria-label="Main">
-          {links.map((l) => (
-            <a key={l.href} href={l.href}>
+          {nav.slice(0, -1).map((l) => (
+            <Link key={l.href} href={l.href} className={active(l.href) ? "is-active" : ""} aria-current={active(l.href) ? "page" : undefined}>
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
-        <a href="#contact" className="btn btn--ink btn--sm header__cta">
-          Enquire
-        </a>
+        <Link href="/contact" className="btn btn--ink btn--sm header__cta">
+          Enquire <span aria-hidden>→</span>
+        </Link>
         <button className="burger" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           <span className="burger__line" />
@@ -63,11 +68,11 @@ export function Header() {
       </div>
       <div id="mobile-menu" className="mobile-menu" hidden={!open}>
         <nav aria-label="Mobile">
-          {[...links, { href: "#contact", label: "Enquire" }].map((l, i) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} style={{ transitionDelay: `${i * 40}ms` }}>
+          {[{ href: "/", label: "Home" }, ...nav].map((l, i) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} style={{ transitionDelay: `${i * 40}ms` }}>
               <span className="mobile-menu__n">0{i + 1}</span>
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>

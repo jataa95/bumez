@@ -9,6 +9,17 @@ npm install
 npm run dev
 ```
 
+## Pages
+
+| Route | What it is |
+| --- | --- |
+| `/` | Landing page: hero, short statement, six selected works, unveiling and artist teasers, call to action |
+| `/works` | All 40 works, filterable by room (`?room=Faith`) |
+| `/works/[slug]` | One page per work: full-screen zoom, story, previous/next, more from the room |
+| `/unveilings` | The unveiling reels (`?work=slug` opens one) |
+| `/about` | Bio, artist statement, details up close, FAQ |
+| `/contact` | Enquiry form (`?work=slug` prefills the work) and how to collect |
+
 ## Content
 
 All copy and artwork data is in `src/content/site.ts`. Its source is the PDF portfolio

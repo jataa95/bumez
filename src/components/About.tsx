@@ -5,7 +5,7 @@ const art = workBy("keep-hope-alive");
 
 export function About() {
   return (
-    <section id="artist" className="section about">
+    <section id="artist" className="section about about--page">
       <div className="wrap about__grid">
         <div className="about__art" data-reveal>
           <figure className="about__photo">
@@ -21,9 +21,9 @@ export function About() {
 
         <div className="about__copy" data-reveal>
           <p className="eyebrow">The artist</p>
-          <h2 className="display">
+          <h1 className="display">
             Eze Ebube, <em>known as Bumez</em>
-          </h2>
+          </h1>
           <p className="about__lead">{about.heading}</p>
           {about.bio.map((p) => (
             <p key={p.slice(0, 20)}>{p}</p>

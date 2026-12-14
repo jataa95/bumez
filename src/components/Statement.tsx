@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Fragment, useEffect, useRef } from "react";
 
 type Part = string | { img: string; alt: string; pos?: string };
@@ -76,9 +77,9 @@ export function Statement() {
         </p>
         <div className="statement__foot">
           <p className="hand">— Eze Ebube, artist statement</p>
-          <a href="#artist" className="link-arrow">
+          <Link href="/about" className="link-arrow">
             Meet the artist <span aria-hidden>→</span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

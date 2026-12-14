@@ -1,4 +1,5 @@
-import { site } from "@/content/site";
+import Link from "next/link";
+import { nav, site } from "@/content/site";
 
 export function Footer() {
   return (
@@ -8,12 +9,15 @@ export function Footer() {
           Welcome to Heaven
         </p>
         <div className="footer__row">
-          <p className="small">© {new Date().getFullYear()} {site.name}. All artworks and images © the artist.</p>
+          <p className="small">
+            © {new Date().getFullYear()} {site.fullName} / {site.name}. All artworks and images © the artist.
+          </p>
           <nav className="footer__nav" aria-label="Footer">
-            <a href="#gallery">Gallery</a>
-            <a href="#unveiling">Unveilings</a>
-            <a href="#works">Catalogue</a>
-            <a href="#collect">Collect</a>
+            {nav.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
             <a href={site.instagram} target="_blank" rel="noopener noreferrer">
               Instagram
             </a>

@@ -73,7 +73,7 @@ type Entry = {
   reel?: string;
 };
 
-export type Work = Entry & { src: string; thumb: string; alt: string };
+export type Work = Entry & { src: string; thumb: string; mini: string; alt: string; href: string };
 
 const entries: Entry[] = [
   { no: 1, slug: "psalm-23", title: "Psalm 23", room: "Faith", w: 1056, h: 1511, featured: true, reel: "psalm-23",
@@ -162,17 +162,28 @@ export const works: Work[] = entries.map((e) => ({
   ...e,
   src: `/works/${e.slug}.webp`,
   thumb: `/works/thumbs/${e.slug}.webp`,
+  mini: `/works/mini/${e.slug}.webp`,
+  href: `/works/${e.slug}`,
   alt: `${e.title} by Bumez. ${e.text}`,
 }));
 
 export const workBy = (slug: string) => works.find((w) => w.slug === slug)!;
+export const findWork = (slug: string) => works.find((w) => w.slug === slug);
 
-export const heroSlides = ["psalm-23", "brothers-love", "shine-shine-bobo", "divine", "onye-owa"];
+/** six works chosen for the home page */
+export const selected = ["psalm-23", "brothers-love", "shine-shine-bobo", "her-prime", "onye-owa", "divine"];
 
-export const rooms: { room: Room; numeral: string; title: string; text: string }[] = [
-  { room: "Faith", numeral: "I", title: "Faith", text: "Prayer, halos and candlelight. Devotion, surrender and the thresholds we cross on the way to becoming." },
-  { room: "Connection", numeral: "II", title: "Connection", text: "Embraces, steadying hands and families gathered close. Care, solidarity and the bonds that hold us." },
-  { room: "Presence", numeral: "III", title: "Presence", text: "Sharp suits, red briefcases and open roads. Style, work, ambition and the quiet assertion of presence." },
+export const nav = [
+  { href: "/works", label: "Works" },
+  { href: "/unveilings", label: "Unveilings" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+export const rooms: { room: Room; numeral: string; title: string; text: string; cover: string }[] = [
+  { room: "Faith", numeral: "I", title: "Faith", text: "Prayer, halos and candlelight. Devotion, surrender and the thresholds we cross on the way to becoming.", cover: "keep-hope-alive" },
+  { room: "Connection", numeral: "II", title: "Connection", text: "Embraces, steadying hands and families gathered close. Care, solidarity and the bonds that hold us.", cover: "brothers-love" },
+  { room: "Presence", numeral: "III", title: "Presence", text: "Sharp suits, red briefcases and open roads. Style, work, ambition and the quiet assertion of presence.", cover: "shine-shine-bobo" },
 ];
 
 export const collectSteps = [

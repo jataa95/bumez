@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { works as all } from "@/content/site";
 
 const works = all.filter((w) => w.reel);
-import { openWork, UNVEIL_EVENT } from "./enquire";
+import Link from "next/link";
 
 /**
  * The studio ritual: every painting is shown first under a cloth, then unveiled on camera.
@@ -38,16 +38,12 @@ export function Unveiling() {
     else v.pause();
   }, [inView, i]);
 
+  // /unveilings?work=psalm-23 opens on that reel
   useEffect(() => {
-    const on = (e: Event) => {
-      const n = works.findIndex((x) => x.slug === (e as CustomEvent<string>).detail);
-      if (n >= 0) {
-        setI(n);
-        setProgress(0);
-      }
-    };
-    window.addEventListener(UNVEIL_EVENT, on);
-    return () => window.removeEventListener(UNVEIL_EVENT, on);
+    const q = new URLSearchParams(location.search).get("work");
+    const n = works.findIndex((x) => x.slug === q);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the address on load
+    if (n >= 0) setI(n);
   }, []);
 
   const pick = (n: number) => {
@@ -62,18 +58,18 @@ export function Unveiling() {
   };
 
   return (
-    <section ref={section} id="unveiling" className="section unveiling" data-theme="dark">
+    <section ref={section} id="unveiling" className="section unveiling unveiling--page" data-theme="dark">
       <div className="wrap">
         <div className="unveiling__head" data-reveal>
           <div>
-            <p className="eyebrow eyebrow--light">The unveiling</p>
-            <h2 className="display">
+            <p className="eyebrow eyebrow--light">Unveilings</p>
+            <h1 className="display">
               Under the cloth, <em>a new world</em>
-            </h2>
+            </h1>
           </div>
           <p className="unveiling__intro">
-            No painting leaves the studio quietly. Each one stands under a white or crimson cloth until the moment it is pulled away. Pick a title
-            and watch it happen.
+            No work leaves the studio quietly. Each one waits under a white or crimson cloth until the moment it is pulled away. Pick a title and
+            watch it happen.
           </p>
         </div>
 
@@ -130,9 +126,9 @@ export function Unveiling() {
               <p className="unveiling__n">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="unveiling__title">{w.title}</h3>
               <p className="unveiling__words">{w.text}</p>
-              <button className="link-arrow" onClick={() => openWork(w.slug)}>
-                See the finished painting <span aria-hidden>→</span>
-              </button>
+              <Link className="link-arrow" href={w.href}>
+                See the finished work <span aria-hidden>→</span>
+              </Link>
             </div>
 
             <ol className="unveiling__list" aria-label="Unveilings">

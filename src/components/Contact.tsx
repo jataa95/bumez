@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/content/site";
-import { ENQUIRE_EVENT } from "./enquire";
+import { findWork, site } from "@/content/site";
 
 const kinds = ["Collect a painting", "Ask about price", "Something new, made for me", "Press or exhibition", "Something else"];
 
@@ -12,15 +11,13 @@ export function Contact() {
   const [sent, setSent] = useState<null | "copied" | "opened">(null);
   const nameRef = useRef<HTMLInputElement>(null);
 
+  // /contact?work=psalm-23 starts an enquiry about that work
   useEffect(() => {
-    const on = (e: Event) => {
-      const subject = (e as CustomEvent<string>).detail;
-      setAbout(subject);
-      setKind(kinds[0]);
-      setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 600);
-    };
-    window.addEventListener(ENQUIRE_EVENT, on);
-    return () => window.removeEventListener(ENQUIRE_EVENT, on);
+    const work = findWork(new URLSearchParams(location.search).get("work") ?? "");
+    if (!work) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the address on load
+    setAbout(`${work.title} (No. ${String(work.no).padStart(2, "0")})`);
+    nameRef.current?.focus({ preventScroll: true });
   }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -56,13 +53,13 @@ export function Contact() {
   const via = site.email ? "email" : site.whatsapp ? "WhatsApp" : "Instagram";
 
   return (
-    <section id="contact" className="section contact" data-theme="dark">
+    <section id="contact" className="section contact contact--page" data-theme="dark">
       <div className="wrap contact__grid">
         <div className="contact__intro" data-reveal>
-          <p className="eyebrow eyebrow--light">Message</p>
-          <h2 className="display">
+          <p className="eyebrow eyebrow--light">Contact</p>
+          <h1 className="display">
             Bring a work <em>home</em>
-          </h2>
+          </h1>
           <p>
             DM for pricing and availability. Fill in the form and your message opens in {via}, ready to send straight to the artist.
           </p>

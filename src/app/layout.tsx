@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Cormorant_Garamond, Manrope } from "next/font/google";
 import { site, works } from "@/content/site";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -41,7 +44,7 @@ const jsonLd = {
   birthPlace: site.born,
   url: site.url,
   sameAs: [site.instagram],
-  subjectOf: works.map((w) => ({ "@type": "VisualArtwork", name: w.title, description: w.text, image: new URL(w.src, site.url).toString() })),
+  subjectOf: works.map((w) => ({ "@type": "VisualArtwork", name: w.title, description: w.text, image: new URL(w.src, site.url).toString(), url: new URL(w.href, site.url).toString() })),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -52,7 +55,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <SmoothScroll />
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );
