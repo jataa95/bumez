@@ -74,22 +74,17 @@ export function Hero() {
         </div>
       </div>
 
-      <dl className="wrap hero__meta">
-        <div>
-          <dt>Works</dt>
-          <dd>{works.length}</dd>
+      <div className="hero__ticker" aria-hidden>
+        <div className="hero__ticker-track">
+          {[0, 1].map((copy) =>
+            works.map((w) => (
+              <span key={`${copy}-${w.slug}`} className="hero__ticker-item">
+                <b>No. {String(w.no).padStart(2, "0")}</b> {w.title}
+              </span>
+            )),
+          )}
         </div>
-        <div>
-          <dt>Collection</dt>
-          <dd>
-            {site.collection.replace("Collection ", "No. ")} · {site.year}
-          </dd>
-        </div>
-        <div>
-          <dt>From</dt>
-          <dd>Nsukka, Nigeria</dd>
-        </div>
-      </dl>
+      </div>
     </section>
   );
 }
