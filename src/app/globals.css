@@ -381,8 +381,9 @@ ul, ol { padding: 0; list-style: none; }
 .crumbs { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: clamp(28px, 4vw, 48px); }
 .crumbs a:hover { color: var(--accent); }
 .crumbs [aria-current] { color: var(--ink); }
-.work__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(36px, 6vw, 100px); align-items: start; }
-.work__art { position: sticky; top: 100px; }
+.work__grid { display: grid; grid-template-columns: auto minmax(300px, 540px); justify-content: center; gap: clamp(40px, 5vw, 84px); align-items: center; }
+.work__art { max-width: 60vw; }
+.work__art { position: sticky; top: 100px; align-self: start; }
 .zoom-trigger { position: relative; display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
 .zoom-trigger img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 140px); box-shadow: 0 0 0 10px var(--frame), 0 0 0 11px #8a6a2e, 0 50px 80px -40px rgba(20, 14, 30, 0.6); }
 .zoom-trigger__hint { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(12, 11, 18, 0.7); color: #fff; font-size: 13px; font-weight: 600; backdrop-filter: blur(6px); opacity: 0; transform: translateY(6px); transition: opacity 0.35s, transform 0.45s var(--ease); }
@@ -407,6 +408,7 @@ ul, ol { padding: 0; list-style: none; }
 .more__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 28px); align-items: start; }
 @media (max-width: 900px) {
   .work__grid { grid-template-columns: 1fr; }
+  .work__art { max-width: none; padding: 0 10px; }
   .work__art { position: static; }
   .zoom-trigger img { max-height: none; }
   .zoom-trigger__hint { opacity: 1; transform: none; }
@@ -541,3 +543,19 @@ details[open] .faq__icon::after { transform: rotate(0); }
 /* texture (kept last so section background shorthands don't reset it) */
 body, .upclose, .mobile-menu { background-image: url("/textures/wash.png"), var(--tex-weave); }
 .hero, .cta-band, .contact, .footer, .unveiling, .teaser--reel { background-image: url("/textures/wash.png"); background-blend-mode: screen; }
+
+/* ==========================================================================
+   Preloader (first visit per session)
+   ========================================================================== */
+html.is-preloading { overflow: hidden; }
+html.no-preload .preloader { display: none; }
+.preloader { position: fixed; inset: 0; z-index: 300; background: var(--night); color: var(--on-night); display: grid; place-items: center; transition: transform 1s var(--ease-brush), visibility 0s 1s; }
+.preloader.is-out { transform: translateY(-100%); visibility: hidden; }
+.preloader__inner { width: min(300px, 70vw); transition: opacity 0.4s, transform 1s var(--ease-brush); }
+.preloader.is-out .preloader__inner { opacity: 0; transform: translateY(60px); }
+.preloader__name { display: block; font-family: var(--font-serif), serif; font-style: italic; font-size: 46px; line-height: 1; text-align: center; animation: pre-in 1s var(--ease) both; }
+.preloader__name i { color: var(--accent); font-style: normal; }
+.preloader__line { display: block; height: 1px; margin: 26px 0 12px; background: rgba(241, 235, 224, 0.14); overflow: hidden; }
+.preloader__line i { display: block; height: 100%; background: var(--ochre); transform: scaleX(0); transform-origin: left; }
+.preloader__meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-night-muted); font-variant-numeric: tabular-nums; animation: pre-in 1s 0.15s var(--ease) both; }
+@keyframes pre-in { from { opacity: 0; transform: translateY(12px); } }

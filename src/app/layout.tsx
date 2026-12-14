@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import { Preloader, preloadScript } from "@/components/Preloader";
 
 const serif = Cormorant_Garamond({ variable: "--font-serif", subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], display: "swap" });
 const sans = Manrope({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
@@ -54,6 +55,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("js")` }} />
       </head>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: preloadScript }} />
+        <Preloader />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <SmoothScroll />
         <Header />

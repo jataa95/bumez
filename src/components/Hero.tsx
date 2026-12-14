@@ -14,6 +14,12 @@ export function Hero() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    // Wait for the preloader to lift on a first visit; otherwise start straight away.
+    if (document.documentElement.classList.contains("is-preloading")) {
+      const go = () => setReady(true);
+      window.addEventListener("bz:loaded", go, { once: true });
+      return () => window.removeEventListener("bz:loaded", go);
+    }
     const t = setTimeout(() => setReady(true), 60);
     return () => clearTimeout(t);
   }, []);
