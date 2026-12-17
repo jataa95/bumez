@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { site, workBy } from "@/content/site";
 
 /** The works hung in the hero, one at a time. */
@@ -22,6 +22,7 @@ export function Hero() {
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const drag = useRef<{ x: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     // Wait for the preloader to lift on a first visit; otherwise start straight away.
@@ -59,6 +60,86 @@ export function Hero() {
       <div className="hero__vignette" aria-hidden />
 
       <div className="wrap hero__grid">
+        <figure
+          className="hero__stage"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onPointerDown={(e) => (drag.current = { x: e.clientX, moved: false })}
+          onPointerMove={(e) => {
+            if (drag.current && Math.abs(e.clientX - drag.current.x) > 8) drag.current.moved = true;
+          }}
+          onPointerUp={(e) => {
+            const d = drag.current;
+            drag.current = null;
+            if (d && Math.abs(e.clientX - d.x) > 40) show(active + (e.clientX < d.x ? 1 : -1));
+          }}
+        >
+          <div className="hero__spot" aria-hidden />
+          <div className="hero__deck">
+            {hung.map((h, n) => {
+              const d = (n - active + hung.length) % hung.length;
+              const pos = d === 0 ? "0" : d === 1 ? "1" : d === 2 ? "2" : d === hung.length - 1 ? "out" : "hide";
+              return (
+                <Link
+                  key={h.slug}
+                  href={h.href}
+                  className="hero__card"
+                  data-pos={pos}
+                  style={{ "--r": `${h.w} / ${h.h}` } as React.CSSProperties}
+                  aria-label={d === 0 ? `${h.title}, view the work` : `Show ${h.title}`}
+                  aria-hidden={d > 2 && d !== hung.length - 1 ? true : undefined}
+                  tabIndex={d === 0 ? 0 : -1}
+                  draggable={false}
+                  onClick={(e) => {
+                    if (drag.current?.moved || d !== 0) {
+                      e.preventDefault();
+                      if (d !== 0 && d <= 2) show(n);
+                    }
+                  }}
+                >
+                  <span className="hero__card-img">
+                    <Image
+                      src={h.src}
+                      alt={d === 0 ? h.alt : ""}
+                      width={h.w}
+                      height={h.h}
+                      sizes="(max-width: 900px) 70vw, 32vw"
+                      priority={n === 0}
+                      loading={n === 0 ? undefined : "eager"}
+                      draggable={false}
+                    />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+          <figcaption className="hero__caption">
+            <span className="hero__caption-text" key={w.slug}>
+              <span className="hero__caption-n">No. {pad(w.no)}</span>
+              <Link href={w.href} className="hero__caption-title">
+                {w.title}
+              </Link>
+              <span className="hero__caption-room">
+                {w.room} · {site.collection}
+              </span>
+            </span>
+            <span className="hero__controls">
+              <button type="button" className="hero__arrow" onClick={() => show(active - 1)} aria-label="Previous work">
+                ←
+              </button>
+              <span className="hero__count">
+                {pad(active + 1)} <i>/</i> {pad(hung.length)}
+              </span>
+              <button type="button" className="hero__arrow" onClick={() => show(active + 1)} aria-label="Next work">
+                →
+              </button>
+            </span>
+            <span className="hero__progress" aria-hidden>
+              <i key={`${w.slug}-${paused}`} />
+            </span>
+          </figcaption>
+        </figure>
+
         <div className="hero__copy">
           <p className="hero__kicker">
             <span className="hero__rule" aria-hidden /> {site.fullName} · {site.collection} · {site.year}
@@ -93,67 +174,11 @@ export function Hero() {
             </Link>
           </div>
         </div>
-
-        <figure className="hero__stage" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <div className="hero__spot" aria-hidden />
-          <Link
-            href={w.href}
-            className="hero__frame"
-            style={{ "--ratio": `${w.w} / ${w.h}` } as React.CSSProperties}
-            aria-label={`${w.title}, view the work`}
-          >
-            {hung.map((h, n) => (
-              <Image
-                key={h.slug}
-                src={h.src}
-                alt={n === active ? h.alt : ""}
-                width={h.w}
-                height={h.h}
-                sizes="(max-width: 900px) 80vw, 36vw"
-                priority={n === 0}
-                loading={n === 0 ? undefined : "eager"}
-                className={n === active ? "is-on" : ""}
-              />
-            ))}
-          </Link>
-          <figcaption className="hero__label">
-            <span className="hero__label-n">No. {pad(w.no)}</span>
-            <span key={w.slug} className="hero__label-title">
-              {w.title}
-            </span>
-            <span className="hero__label-room">
-              {w.room} · {site.collection}
-            </span>
-            <Link href={w.href} className="hero__label-link">
-              View the work <span aria-hidden>→</span>
-            </Link>
-          </figcaption>
-        </figure>
       </div>
 
-      <div className="wrap hero__foot">
-        <div className="hero__dots" role="tablist" aria-label="Works on the wall">
-          {hung.map((h, n) => (
-            <button
-              key={h.slug}
-              type="button"
-              role="tab"
-              aria-selected={n === active}
-              aria-label={h.title}
-              className={`hero__dot${n === active ? " is-on" : ""}`}
-              onClick={() => show(n)}
-            >
-              <span className="hero__dot-n">{pad(n + 1)}</span>
-              <span className="hero__dot-bar">
-                <i />
-              </span>
-            </button>
-          ))}
-        </div>
-        <span className="hero__scroll" aria-hidden>
-          Scroll
-        </span>
-      </div>
+      <span className="hero__scroll" aria-hidden>
+        Scroll
+      </span>
     </section>
   );
 }
