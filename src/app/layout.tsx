@@ -14,7 +14,7 @@ const hand = Caveat({ variable: "--font-hand", subsets: ["latin"], weight: ["500
 
 const title = "Bumez (Eze Ebube) — Artist · Collection 01";
 const description =
-  "BUMEZ is the artist name of Eze Ebube, a Nigerian artist born in Nsukka, Enugu State. Collection 01 (2026): forty works on identity, faith, resilience and human connection.";
+  "BUMEZ is the artist name of Eze Ebube, a Nigerian artist born in Nsukka, Enugu State. Collection 01 (2026): forty-five works on identity, faith, resilience and human connection.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

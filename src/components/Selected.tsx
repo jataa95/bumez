@@ -16,7 +16,7 @@ export function Selected() {
               From <em>Collection 01</em>
             </h2>
           </div>
-          <p className="muted">Six of the forty. Each one opens on its own page, with the story behind it.</p>
+          <p className="muted">Six of the {works.length}. Each one opens on its own page, with the story behind it.</p>
         </div>
 
         <ul className="selected__grid">

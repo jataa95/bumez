@@ -14,7 +14,7 @@ npm run dev
 | Route | What it is |
 | --- | --- |
 | `/` | Landing page: hero, short statement, six selected works, unveiling and artist teasers, call to action |
-| `/works` | All 40 works, filterable by room (`?room=Faith`) |
+| `/works` | All 45 works, filterable by room (`?room=Faith`) |
 | `/works/[slug]` | One page per work: full-screen zoom, story, previous/next, more from the room |
 | `/unveilings` | The unveiling reels (`?work=slug` opens one) |
 | `/about` | Bio, artist statement, details up close, FAQ |
@@ -35,9 +35,14 @@ Items marked `CONFIRM` are guesses to check with the artist:
 - the full Apple Music link for the *Keep Hope Alive* EP
 - the final domain (`NEXT_PUBLIC_SITE_URL`)
 
+Nos. 41–45 (Beauty in Difference, Alone in My Head, Still Holding On to Love, Beauty of a Wounded Soul,
+The Best Part of Life) were titled in a chat screenshot and have no written descriptions; the descriptions
+on their pages are written from the paintings. **CONFIRM** them with the artist.
+
 ## Media
 
-- `public/works/*.webp` — the 40 paintings from the PDF, trimmed of page borders, 1600px on the long side.
+- `public/works/*.webp` — Nos. 1–40 from the PDF, trimmed of page borders, 1600px on the long side. Nos. 41–45 came
+  later as WhatsApp images (about 1000px tall, kept at that size); send higher-resolution files to replace them.
 - `public/works/thumbs/*.webp` — 640px versions for lists, swatches and small frames.
 - `public/media/detail-*.webp` — close-up crops of Psalm 23, Ready or Not and Her Prime.
 - `public/reels/*.mp4` — six reveal reels from Instagram, matched to their works in the collection

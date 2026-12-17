@@ -10,7 +10,6 @@ const MAX_MS = 4500;
 
 export function Preloader() {
   const [phase, setPhase] = useState<"run" | "out" | "gone">("run");
-  const count = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -33,7 +32,6 @@ export function Preloader() {
       // Ease towards 90% on time alone; the last stretch waits for the page to load.
       const target = loaded || t > MAX_MS ? 1 : 0.9;
       const p = Math.min(target, 1 - Math.pow(1 - Math.min(t / min, 1), 3));
-      if (count.current) count.current.textContent = String(Math.round(p * 100)).padStart(3, "0");
       if (bar.current) bar.current.style.transform = `scaleX(${p})`;
       if (p >= 1) {
         try { sessionStorage.setItem("bz-seen", "1"); } catch {}
@@ -58,14 +56,15 @@ export function Preloader() {
     <div className={`preloader${phase === "out" ? " is-out" : ""}`} aria-hidden>
       <div className="preloader__inner">
         <span className="preloader__name">
-          Bumez<i>.</i>
+          {"Bumez".split("").map((c, n) => (
+            <span key={n} style={{ animationDelay: `${n * 0.07}s` }}>
+              {c}
+            </span>
+          ))}
+          <i>.</i>
         </span>
         <span className="preloader__line">
           <i ref={bar} />
-        </span>
-        <span className="preloader__meta">
-          <span>Collection 01</span>
-          <span ref={count}>000</span>
         </span>
       </div>
     </div>

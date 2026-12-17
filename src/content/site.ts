@@ -58,7 +58,7 @@ export const practice = {
 export type Room = "Faith" | "Connection" | "Presence";
 
 type Entry = {
-  /** number in the portfolio, 1–40 */
+  /** number in the portfolio */
   no: number;
   slug: string;
   title: string;
@@ -156,6 +156,17 @@ const entries: Entry[] = [
     text: "A man in a striped shirt and red cap balances on one leg, arms outstretched, a red briefcase on the floor. The image captures joy, movement and the pure energy of the dance." },
   { no: 40, slug: "shine-shine-bobo", title: "Shine Shine Bobo", room: "Presence", w: 1004, h: 1436, featured: true,
     text: "A young man in a striped shirt and red beret sits with a black panther cub and a bouquet of flowers. A red briefcase rests nearby against a bold blue and orange ground. Confidence, beauty and quiet power." },
+  // Nos. 41–45 arrived after the PDF, titled in a chat screenshot. CONFIRM: descriptions are written from the paintings.
+  { no: 41, slug: "beauty-in-difference", title: "Beauty in Difference", room: "Connection", w: 654, h: 982, featured: true,
+    text: "Two men sit side by side against a red and black ground, one in a yellow shirt and blue flares, the other in a red shirt, white cap and pinstripe trousers. A bouquet and a red briefcase rest between them. Friendship, held across difference." },
+  { no: 42, slug: "alone-in-my-head", title: "Alone in My Head", room: "Presence", w: 635, h: 960, reel: "alone-in-my-head",
+    text: "A man in a red shirt, white cap and green trousers sits in a cream armchair, head in hand. A dove settles beside him and a red briefcase waits at his feet. The weight of thought, and the comfort that stays near." },
+  { no: 43, slug: "still-holding-on-to-love", title: "Still Holding On to Love", room: "Presence", w: 851, h: 1002, featured: true,
+    text: "A woman in a gold-embroidered green kaftan and red headwrap sits on a wooden stool against a deep teal wall, a red rose in hand and a dove at her shoulder. Steadfast, hopeful and unbroken." },
+  { no: 44, slug: "beauty-of-a-wounded-soul", title: "Beauty of a Wounded Soul", room: "Presence", w: 791, h: 1006,
+    text: "A young woman in a red sweater and white trousers sits on the floor, resting against a wooden chair with a rose held close as a dove passes. Hurt, carried with grace." },
+  { no: 45, slug: "the-best-part-of-life", title: "The Best Part of Life", room: "Connection", w: 801, h: 999, featured: true, reel: "the-best-part-of-life",
+    text: "A mother in a red headwrap and beaded blue dress holds her sleeping child on a wooden stool against a gold textured ground. A dove circles above and a rose lies at her feet. Love at its most essential." },
 ];
 
 export const works: Work[] = entries.map((e) => ({
@@ -197,7 +208,7 @@ export const collectSteps = [
 export const faqs = [
   // CONFIRM: availability is not stated in the portfolio; the Instagram bio says "DM for pricing and availability".
   { q: "Are the works for sale?", a: "Send a message with the title of the work you are interested in to hear about price and availability." },
-  { q: "What is Collection 01?", a: "Collection 01 (2026) brings together forty selected works exploring identity, faith, resilience and human connection." },
+  { q: "What is Collection 01?", a: "Collection 01 (2026) brings together forty-five selected works exploring identity, faith, resilience and human connection." },
   { q: "Who is Bumez?", a: "BUMEZ is the artist name of Eze Ebube, a Nigerian artist born in Nsukka, Enugu State." },
   { q: "What do the doves, roses and briefcases mean?", a: "They are recurring symbols in the work. Alongside gold circular forms and densely layered surfaces, they make up a visual language that connects the personal with the spiritual." },
   { q: "Can I see a work before buying?", a: "Yes. Ask for close-up photos or a video and you will see the surface properly before you decide." },
